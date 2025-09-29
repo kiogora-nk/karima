@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Karima EAPC Youth — Mega Fundraiser</title>
+<!-- EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function() {
+    // Initialize EmailJS with your public key
+    emailjs.init("yLxVOQDUFmJ3DDAoP"); // Replace with your actual EmailJS public key
+  })();
+</script>
+<style>
+  /* Enhanced styling with modern design */
+  :root {
+    --accent: #0b6b4f;
+    --accent-light: #0d9a67;
+    --accent-dark: #084c38;
+    --muted: #666;
+    --light-bg: #f7faf9;
+    --card-bg: #ffffff;
+    --text: #111;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--light-bg);
+    background-image: radial-gradient(#0b6b4f10 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  header {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    color: #fff;
+    padding: 20px 20px 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  .logo-container {
+    flex-shrink: 0;
+  }
+  
+  .logo {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+  
+  .logo-placeholder {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.2;
+    padding: 8px;
+  }
+  
+  .logo img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+  }
+  
+  .header-text {
+    flex: 1;
+    min-width: 300px;
+  }
+  
+  header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    position: relative;
+  }
+  
+  .subtitle {
+    font-size: 18px;
+    margin: 8px 0 0;
+    opacity: 0.9;
+    font-weight: 500;
+  }
+  
+  .tagline {
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 24px;
+    margin: 30px auto;
+  }
+  
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.12);
+  }
+  
+  .card h2 {
+    margin-top: 0;
+    color: var(--accent);
+    font-size: 24px;
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 10px;
+  }
+  
+  .card h3 {
+    color: var(--accent-dark);
+    font-size: 20px;
+    margin-top: 0;
+  }
+  
+  .small {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(11, 107, 79, 0.2);
+  }
+  
+  .btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(11, 107, 79, 0.3);
+  }
+  
+  .btn:disabled {
+    background: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .btn-secondary {
+    background: #444;
+  }
+  
+  .btn-secondary:hover {
+    background: #222;
+  }
+  
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+  }
+  
+  .btn-outline:hover {
+    background: var(--accent);
+    color: white;
+  }
+  
+  label {
+    display: block;
+    margin-top: 16px;
+    font-weight: 600;
+    color: var(--accent-dark);
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-top: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(11, 107, 79, 0.1);
+  }
+  
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  
+  .list-item {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #eef2f7;
+    transition: background-color 0.2s;
+  }
+  
+  .list-item:hover {
+    background-color: #f8fafc;
+  }
+  
+  .muted {
+    color: var(--muted);
+  }
+  
+  footer {
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 40px;
+    background: var(--accent-dark);
+    color: white;
+  }
+  
+  .footer-logo {
+    margin-bottom: 16px;
+  }
+  
+  .footer-logo .logo {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+  }
+  
+  .program {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  
+  .program li {
+    padding: 12px 0;
+    border-bottom: 1px dashed #eee;
+    display: flex;
+  }
+  
+  .program li:last-child {
+    border-bottom: none;
+  }
+  
+  .program-time {
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 120px;
+  }
+  
+  .program-desc {
+    flex: 1;
+  }
+  
+  .flex {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .right {
+    justify-self: end;
+  }
+  
+  .count-badge {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-left: 8px;
+  }
+  
+  .success-message {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 16px;
+  }
+  
+  .error-message {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 16px;
+  }
+  
+  .contact-card {
+    background: linear-gradient(135deg, #f0fdf9, #ecfdf5);
+    border-left: 4px solid var(--accent);
+  }
+  
+  .contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  
+  .contact-email:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(11, 107, 79, 0.2);
+  }
+  
+  .event-purpose {
+    background: linear-gradient(135deg, #fef7ed, #fffbeb);
+    border-left: 4px solid var(--warning);
+    padding: 16px;
+    border-radius: 8px;
+    margin: 20px 0;
+  }
+  
+  .loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .header-content {
+      flex-direction: column;
+      text-align: center;
+      gap: 16px;
+    }
+    
+    .logo {
+      width: 70px;
+      height: 70px;
+    }
+    
+    h1 {
+      font-size: 28px;
+    }
+    
+    .flex {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    header {
+      padding: 16px 16px 24px;
+    }
+    
+    .container {
+      padding: 0 16px;
+    }
+    
+    .card {
+      padding: 20px;
+    }
+    
+    h1 {
+      font-size: 24px;
+    }
+    
+    .subtitle {
+      font-size: 16px;
+    }
+    
+    .logo {
+      width: 60px;
+      height: 60px;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="header-content">
+      <div class="logo-container">
+        <div class="logo">
+          <!-- Replace this with your actual logo -->
+          <!-- <div class="logo-placeholder">
+            KARIMA<br>EAPC<br>YOUTH
+          </div>
+           
+           To use your actual logo, replace the div above with: -->
+          <img src="logo.jpg" alt="Karima EAPC Youth Logo">
+        
+        </div>
+      </div>
+      <div class="header-text">
+        <h1>Karima EAPC Youth — Mega Fundraising Assembly</h1>
+        <p class="subtitle">7th December • Karima Church Hall • 10:00 AM — 5:00 PM</p>
+        <div class="tagline">Youth-led initiative to upgrade church systems for God's glory</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="event-purpose">
+    <h3 style="margin-top: 0; color: #b45309;">Purpose of This Event</h3>
+    <p>This youth-led initiative aims to raise funds to upgrade the technological systems used in our church, enhancing worship experiences and improving operational efficiency for God's work.</p>
+  </div>
+  
+  <div class="grid">
+    <!-- LEFT: main content -->
+    <div>
+      <div class="card">
+        <h2>About the Event</h2>
+        <p class="small">A day for youth to share ideas, learn, perform, and raise funds for youth programs and church system upgrades. Expect motivational speakers, workshops, and community networking.</p>
+        <hr/>
+        <h3>Program Schedule</h3>
+        <ul class="program">
+          <li>
+            <span class="program-time">10:00 AM</span>
+            <span class="program-desc">Opening & Worship</span>
+          </li>
+          <li>
+            <span class="program-time">11:00 AM</span>
+            <span class="program-desc">Keynote Address: "Youth in God's Service"</span>
+          </li>
+          <li>
+            <span class="program-time">12:00 PM</span>
+            <span class="program-desc">Youth Performances & Talent Show</span>
+          </li>
+          <li>
+            <span class="program-time">1:00 PM</span>
+            <span class="program-desc">Lunch Break & Fellowship</span>
+          </li>
+          <li>
+            <span class="program-time">2:00 PM</span>
+            <span class="program-desc">Workshops: Technology in Ministry & Leadership</span>
+          </li>
+          <li>
+            <span class="program-time">4:00 PM</span>
+            <span class="program-desc">Closing, Fundraising Appeal & Call to Action</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top: 24px">
+        <h3>Share Ideas / Discussion Board</h3>
+        <p class="small">Add short ideas below — others can see and comment (stored locally in your browser).</p>
+        <label for="idea">Your Idea (Short Description)</label>
+        <input id="idea" placeholder="e.g. Run a youth mentorship program" />
+        <div style="margin-top: 12px">
+          <button class="btn" id="postIdea">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+            Post Idea
+          </button>
+        </div>
+
+        <div id="ideasList" style="margin-top: 20px"></div>
+      </div>
+
+      <div class="card" style="margin-top: 24px">
+        <h3>Feedback & Suggestions</h3>
+        <p class="small">Tell us how we can improve or what you'd like to see at the assembly.</p>
+        <label for="fb-name">Name (optional)</label>
+        <input id="fb-name" placeholder="Your name" />
+        <label for="fb-msg">Message</label>
+        <textarea id="fb-msg" placeholder="Write feedback here..."></textarea>
+        <div style="margin-top: 12px">
+          <button class="btn" id="sendFeedback">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+            Send Feedback
+          </button>
+        </div>
+        <div id="fb-msg-area" style="margin-top: 16px"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: RSVP and contact -->
+    <aside class="right">
+      <div class="card">
+        <h3>RSVP / Join the Event</h3>
+        <p class="small">Tell us you are coming — add number of guests and select volunteering interest.</p>
+
+        <label for="r-name">Full Name *</label>
+        <input id="r-name" type="text" placeholder="e.g. Jane Doe" required />
+
+        <label for="r-email">Email Address *</label>
+        <input id="r-email" type="email" placeholder="you@example.com" required />
+
+        <label for="r-phone">Phone Number</label>
+        <input id="r-phone" type="text" placeholder="0XX-XXX-XXXX" />
+
+        <label for="r-guests">Number of Guests</label>
+        <select id="r-guests">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3+</option>
+        </select>
+
+        <label for="r-vol">Interested in Volunteering?</label>
+        <select id="r-vol">
+          <option value="No">No</option>
+          <option value="Yes">Yes</option>
+        </select>
+
+        <div style="margin-top: 16px" class="flex">
+          <button class="btn" id="rsvpBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span id="rsvpText">RSVP Now</span>
+            <span id="rsvpLoading" class="loading" style="display: none"></span>
+          </button>
+          <button class="btn btn-secondary" id="exportBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Export RSVPs
+          </button>
+        </div>
+
+        <div style="margin-top: 20px">
+          <h4 style="margin: 0 0 10px 0">
+            Attendees
+            <span class="count-badge" id="r-count">0</span>
+          </h4>
+          <div id="r-list" style="max-height: 280px; overflow: auto"></div>
+        </div>
+      </div>
+
+      <div class="card contact-card" style="margin-top: 20px">
+        <h4>Contact Us</h4>
+        <p class="small">For questions, suggestions, or to offer support:</p>
+        
+        <a href="mailto:karimaeapc@gmail.com" class="contact-email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          karimaeapc@gmail.com
+        </a>
+        
+        <p class="small" style="margin-top: 16px">
+          <strong>Organizer:</strong> Karima EAPC Youth Committee<br/>
+          <strong>Phone:</strong> 0XX-XXX-XXXX
+        </p>
+        <p class="small">Want to help? Add "Yes" to volunteer when RSVPing.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">
+      <div class="logo">
+        <div class="logo-placeholder">
+          KARIMA<br>EAPC<br>YOUTH
+        </div>
+      </div>
+    </div>
+    Karima EAPC Youth • Mega Fundraising Assembly • 7th December — Built with ❤️ for God's Glory
+  </div>
+</footer>
+
+<script>
+/* Enhanced client-side storage and UI code with EmailJS integration */
+/* Key names */
+const IDEAS_KEY = 'karima_ideas_v2';
+const RSVPS_KEY = 'karima_rsvps_v2';
+const FB_KEY = 'karima_feedback_v2';
+
+/* helpers */
+function el(id){return document.getElementById(id)}
+function loadJSON(key){try{return JSON.parse(localStorage.getItem(key))||[];}catch(e){return []}}
+function saveJSON(key, arr){localStorage.setItem(key, JSON.stringify(arr))}
+
+/* EmailJS configuration */
+const EMAILJS_SERVICE_ID = 'service_ans88ca'; // Replace with your EmailJS service ID
+const EMAILJS_TEMPLATE_ID = 'template_2vxpb5p'; // Replace with your EmailJS template ID
+
+/* Ideas board */
+function renderIdeas(){
+  const list = loadJSON(IDEAS_KEY)
+  const out = list.map((it, i)=>`
+    <div class="list-item">
+      <div style="display:flex;justify-content:space-between">
+        <div><strong>${escapeHtml(it.title)}</strong></div>
+        <div class="small muted">${it.time}</div>
+      </div>
+      <div style="margin-top:6px" class="small">${escapeHtml(it.note||'')}</div>
+    </div>
+  `).join('')
+  el('ideasList').innerHTML = out || '<div class="small muted">No ideas yet — be the first to post!</div>'
+}
+
+function postIdea(){ 
+  const title = el('idea').value.trim()
+  if(!title) return alert('Please type an idea (short).')
+  const arr = loadJSON(IDEAS_KEY)
+  arr.unshift({title, note:'', time:new Date().toLocaleString()})
+  saveJSON(IDEAS_KEY, arr)
+  el('idea').value=''
+  renderIdeas()
+  showSuccessMessage('ideasList', 'Your idea has been posted successfully!')
+}
+
+/* Feedback */
+function sendFeedback(){
+  const name = el('fb-name').value.trim()
+  const msg = el('fb-msg').value.trim()
+  if(!msg) return alert('Please write feedback before sending.')
+  const arr = loadJSON(FB_KEY)
+  arr.unshift({name, message:msg, time:new Date().toLocaleString()})
+  saveJSON(FB_KEY, arr)
+  el('fb-msg').value=''
+  el('fb-name').value=''
+  showSuccessMessage('fb-msg-area', 'Thank you — your feedback has been saved!')
+}
+
+/* RSVPs */
+function renderRsvps(){
+  const arr = loadJSON(RSVPS_KEY)
+  el('r-count').textContent = arr.length
+  el('r-list').innerHTML = arr.map((r,i)=>`
+    <div class="list-item">
+      <div style="display:flex;justify-content:space-between">
+        <div>
+          <strong>${escapeHtml(r.name||'Anonymous')}</strong>
+          <div class="small muted">${escapeHtml(r.email||'')}</div>
+        </div>
+        <div class="small">${r.guests} guest${r.guests != 1 ? 's' : ''}</div>
+      </div>
+      <div class="small muted">Phone: ${escapeHtml(r.phone||'Not provided')}</div>
+      <div class="small" style="margin-top:6px">Volunteer: ${escapeHtml(r.vol)}</div>
+    </div>
+  `).join('') || '<div class="small muted">No RSVPs yet — be the first to register!</div>'
+}
+
+async function addRsvp(){
+  const name = el('r-name').value.trim()
+  const email = el('r-email').value.trim()
+  const phone = el('r-phone').value.trim()
+  const guests = el('r-guests').value
+  const vol = el('r-vol').value
+  
+  if(!name || !email) return alert('Please provide at least a name and email address.')
+  
+  // Basic validation
+  if(!isValidEmail(email)) return alert('Please enter a valid email address.')
+  if(phone && !isValidPhone(phone)) return alert('Please enter a valid phone number.')
+  
+  // Show loading state
+  const rsvpBtn = el('rsvpBtn')
+  const rsvpText = el('rsvpText')
+  const rsvpLoading = el('rsvpLoading')
+  
+  rsvpBtn.disabled = true
+  rsvpText.textContent = 'Sending...'
+  rsvpLoading.style.display = 'inline-block'
+  
+  try {
+    // Save RSVP locally
+    const arr = loadJSON(RSVPS_KEY)
+    const rsvpData = {name,email,phone,guests,vol,time:new Date().toLocaleString()}
+    arr.unshift(rsvpData)
+    saveJSON(RSVPS_KEY, arr)
+    
+    // Send email notification
+    await sendRsvpEmail(rsvpData)
+    
+    // Reset form
+    el('r-name').value = el('r-email').value = el('r-phone').value = ''
+    
+    // Update UI
+    renderRsvps()
+    showSuccessMessage('r-list', 'Thank you for your RSVP! A confirmation has been sent to your email.')
+  } catch (error) {
+    console.error('Error sending RSVP:', error)
+    showErrorMessage('r-list', 'RSVP saved locally but email notification failed. Please contact us directly.')
+  } finally {
+    // Reset button state
+    rsvpBtn.disabled = false
+    rsvpText.textContent = 'RSVP Now'
+    rsvpLoading.style.display = 'none'
+  }
+}
+
+/* Email sending function */
+async function sendRsvpEmail(rsvpData) {
+  const templateParams = {
+    to_name: 'Karima EAPC Youth Committee',
+    from_name: rsvpData.name,
+    from_email: rsvpData.email,
+    phone: rsvpData.phone || 'Not provided',
+    guests: rsvpData.guests,
+    volunteer: rsvpData.vol,
+    event_date: '7th December',
+    event_time: '10:00 AM — 5:00 PM',
+    event_location: 'Karima Church Hall'
+  };
+  
+  // Send email using EmailJS
+  return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+}
+
+/* export CSV */
+function exportCsv(){
+  const arr = loadJSON(RSVPS_KEY)
+  if(!arr.length) return alert('No RSVPs to export.')
+  const header = ['Name','Email','Phone','Guests','Volunteer','Time']
+  const rows = arr.map(r=>[r.name||'',r.email||'',r.phone||'',r.guests||'',r.vol||'',r.time||''])
+  const csv = [header, ...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'})
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'karima-youth-rsvps.csv'
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  URL.revokeObjectURL(url)
+}
+
+/* Helper functions */
+function escapeHtml(s){ 
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') 
+}
+
+function isValidEmail(email) {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  return re.test(email)
+}
+
+function isValidPhone(phone) {
+  // Basic phone validation - can be enhanced based on requirements
+  const re = /^[\d\s\-\(\)\+]+$/
+  return re.test(phone)
+}
+
+function showSuccessMessage(containerId, message) {
+  const container = el(containerId)
+  const successDiv = document.createElement('div')
+  successDiv.className = 'success-message'
+  successDiv.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    ${message}
+  `
+  container.prepend(successDiv)
+  setTimeout(() => {
+    successDiv.remove()
+  }, 5000)
+}
+
+function showErrorMessage(containerId, message) {
+  const container = el(containerId)
+  const errorDiv = document.createElement('div')
+  errorDiv.className = 'error-message'
+  errorDiv.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="15" y1="9" x2="9" y2="15"></line>
+      <line x1="9" y1="9" x2="15" y2="15"></line>
+    </svg>
+    ${message}
+  `
+  container.prepend(errorDiv)
+  setTimeout(() => {
+    errorDiv.remove()
+  }, 5000)
+}
+
+/* Event listeners */
+document.getElementById('postIdea').addEventListener('click', postIdea)
+document.getElementById('sendFeedback').addEventListener('click', sendFeedback)
+document.getElementById('rsvpBtn').addEventListener('click', addRsvp)
+document.getElementById('exportBtn').addEventListener('click', exportCsv)
+
+// Allow submitting with Enter key in idea and feedback forms
+el('idea').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') postIdea()
+})
+
+el('fb-msg').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter' && e.ctrlKey) sendFeedback()
+})
+
+/* initial render */
+renderIdeas()
+renderRsvps()
+</script>
+</body>
+</html>
